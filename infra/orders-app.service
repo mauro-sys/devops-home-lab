@@ -1,0 +1,9 @@
+[Unit] 
+Description=orders-app bar ordering API 
+After=network.target
+[Service]
+User=orders
+ExecStart=/usr/bin/python3 /opt/orders-app/orders_app.py
+Restart=on-failure
+[Install]
+WantedBy=multi-user.target

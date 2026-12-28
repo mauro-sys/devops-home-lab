@@ -1,0 +1,15 @@
+# secrets
+.env
+*.key
+*.pem
+id_*
+
+# Claude Code local settings
+.claude/
+
+# private lab notes
+CLAUDE.md
+PROJECT_STATE.md
+
+# Python
+__pycache__/
