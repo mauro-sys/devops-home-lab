@@ -1,8 +1,8 @@
-"""orders-app v0.1: a small bar ordering API. Fake data only."""
+"""orders-app v0.2: a small bar ordering API. Fake data only."""
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-HOST = "0.0.0.0"  # listen on every network interface
+HOST = "127.0.0.1"  # only this machine can connect; Nginx is the way in
 PORT = 8080
 
 MENU = [
@@ -17,7 +17,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/health":
-            self.send_json(200, {"status": "ok", "version": "0.1"})
+            self.send_json(200, {"status": "ok", "version": "0.2"})
         elif self.path == "/menu":
             self.send_json(200, MENU)
         else:
@@ -34,7 +34,7 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     server = ThreadingHTTPServer((HOST, PORT), Handler)
-    print(f"orders-app v0.1 listening on {HOST}:{PORT}", flush=True)
+    print(f"orders-app v0.2 listening on {HOST}:{PORT}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
