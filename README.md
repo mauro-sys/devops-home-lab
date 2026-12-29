@@ -10,8 +10,9 @@ serves a menu and a health check.
 
 ```mermaid
 flowchart LR
-    PC[My PC] -->|port 8080| APP
+    PC[My PC] -->|port 80| NGINX
     subgraph Laptop with Ubuntu Server 24.04
+        NGINX[Nginx] -->|127.0.0.1:8080| APP
         SYSTEMD[systemd] -->|starts and restarts| APP[orders-app, Python]
         APP -->|logs| J[journal]
     end
@@ -26,22 +27,30 @@ flowchart LR
 - Tested it by killing the process and rebooting the server.
 - Broke it on purpose, found the cause in the logs and wrote a
   [postmortem](incidents/2026-12-28-permission-denied.md).
+- Put [Nginx](infra/orders-app.nginx) in front of the app as a reverse proxy.
+  The app now listens only on localhost, so port 8080 is closed to the network.
+- Stopped the app and broke the Nginx config on purpose, then found both
+  causes in the logs.
 
 ## What I learned
 
 - Restarting fixes a crash, but not a wrong setting.
 - A bad file permission can stay hidden until the next restart, so I restart
   and check `/health` after every deploy.
+- A 502 from Nginx means it got no good answer from the app, so I check the
+  app first.
+- I run `nginx -t` before every reload. A failed reload keeps the old config
+  running, so the site looks fine until the next restart.
 
 ## Folders
 
 - `app/`: the app code
-- `infra/`: the systemd service
+- `infra/`: the systemd service and the Nginx config
 - `incidents/`: postmortems
 
 ## Next
 
-Nginx and PostgreSQL, then Docker, Jenkins and monitoring.
+PostgreSQL, then Docker, Jenkins and monitoring.
 
 ## About this project
 
