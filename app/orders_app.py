@@ -1,4 +1,4 @@
-"""orders-app v0.3: a small bar ordering API. Fake data only."""
+"""orders-app v0.2: a small bar ordering API. Fake data only."""
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -9,7 +9,6 @@ MENU = [
     {"id": 1, "name": "Espresso", "price": 2.00},
     {"id": 2, "name": "Beer", "price": 4.50},
     {"id": 3, "name": "Club sandwich", "price": 7.00},
-    {"id": 4, "name": "Lemonade", "price": 3.50},
 ]
 
 
@@ -18,7 +17,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/health":
-            self.send_json(200, {"status": "ok", "version": "0.3"})
+            self.send_json(200, {"status": "ok", "version": "0.2"})
         elif self.path == "/menu":
             self.send_json(200, MENU)
         else:
@@ -35,7 +34,7 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     server = ThreadingHTTPServer((HOST, PORT), Handler)
-    print(f"orders-app v0.3 listening on {HOST}:{PORT}", flush=True)
+    print(f"orders-app v0.2 listening on {HOST}:{PORT}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
