@@ -3,6 +3,7 @@ Description=orders-app bar ordering API
 After=network.target
 [Service]
 User=orders
+EnvironmentFile=/etc/orders-app.env
 ExecStart=/usr/bin/python3 /opt/orders-app/orders_app.py
 Restart=on-failure
 [Install]
