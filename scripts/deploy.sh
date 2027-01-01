@@ -39,6 +39,7 @@ else
 	sleep 1
 	sudo cp "$BACKUP" "$LIVE";
 	echo "Restarting App..."
+	sudo systemctl reset-failed orders-app.service
 	sudo systemctl restart orders-app.service
 	sleep 2
 	if curl -sf localhost/health > /dev/null && curl -sf localhost/menu > /dev/null; then

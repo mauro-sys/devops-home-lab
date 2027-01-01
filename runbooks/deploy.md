@@ -29,6 +29,7 @@ Find the reason in the journal:
 Don't run deploy.sh again first: it would overwrite the good backup.
 
     sudo cp /opt/orders-app/orders_app.bak /opt/orders-app/orders_app.py
+    sudo systemctl reset-failed orders-app
     sudo systemctl restart orders-app
     curl -i localhost/menu
 
