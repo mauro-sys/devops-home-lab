@@ -38,7 +38,7 @@ else
 	echo "Deploy FAILED, Rolling back...";
 	sleep 1
 	sudo cp "$BACKUP" "$LIVE";
-	echo "Rollback successfull! Restarting App..."
+	echo "Restarting App..."
 	sudo systemctl restart orders-app.service
 	sleep 2
 	if curl -sf localhost/health > /dev/null && curl -sf localhost/menu > /dev/null; then
