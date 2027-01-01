@@ -13,6 +13,7 @@ flowchart LR
     PC[My PC] -->|port 80| NGINX
     subgraph Laptop with Ubuntu Server 24.04
         NGINX[Nginx] -->|127.0.0.1:8080| APP
+        APP -->|127.0.0.1:5432| DB[PostgreSQL]
         SYSTEMD[systemd] -->|starts and restarts| APP[orders-app, Python]
         APP -->|logs| J[journal]
     end
@@ -31,6 +32,13 @@ flowchart LR
   The app now listens only on localhost, so port 8080 is closed to the network.
 - Stopped the app and broke the Nginx config on purpose, then found both
   causes in the logs.
+- Installed PostgreSQL and moved the menu into it, so a price change needs no
+  deploy. The app logs in with its own database user, which has no admin
+  rights.
+- Kept the database password out of Git. It's in a file on the server that only
+  root can read. systemd reads it and gives the password to the app.
+- Had a real failed deploy, found the cause in the journal and wrote a
+  [postmortem](incidents/2026-12-30-failed-deploy.md).
 
 ## What I learned
 
@@ -41,6 +49,9 @@ flowchart LR
   app first.
 - I run `nginx -t` before every reload. A failed reload keeps the old config
   running, so the site looks fine until the next restart.
+- A 502 means the app is down. A 503 on `/menu` means the app is running but
+  can't get the menu from the database.
+- `/health` can say ok while customers can't see the menu, so I check both.
 
 ## Folders
 
@@ -50,7 +61,7 @@ flowchart LR
 
 ## Next
 
-PostgreSQL, then Docker, Jenkins and monitoring.
+Bash scripts for deploys and backups, then Docker, Jenkins and monitoring.
 
 ## About this project
 
