@@ -39,6 +39,10 @@ flowchart LR
   root can read. systemd reads it and gives the password to the app.
 - Had a real failed deploy, found the cause in the journal and wrote a
   [postmortem](incidents/2026-12-30-failed-deploy.md).
+- Wrote a [deploy script](scripts/deploy.sh) after that failed deploy took the
+  menu down. One command checks the syntax of the new version, backs up the
+  live one, copies the new one and restarts the app. Then it checks `/health`
+  and `/menu`, and puts the old version back if something is wrong.
 
 ## What I learned
 
@@ -52,16 +56,21 @@ flowchart LR
 - A 502 means the app is down. A 503 on `/menu` means the app is running but
   can't get the menu from the database.
 - `/health` can say ok while customers can't see the menu, so I check both.
+- A rollback needs testing too. Mine failed the first time: the new version had
+  crashed so often that systemd refused to start the good one.
 
 ## Folders
 
 - `app/`: the app code
 - `infra/`: the systemd service and the Nginx config
+- `scripts/`: the deploy script and the checks
+- `runbooks/`: how to deploy and what to do when it fails
 - `incidents/`: postmortems
 
 ## Next
 
-Bash scripts for deploys and backups, then Docker, Jenkins and monitoring.
+Database backups with a restore test, basic security, Docker, then CI/CD with
+GitHub Actions.
 
 ## About this project
 
